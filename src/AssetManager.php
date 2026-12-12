@@ -161,6 +161,7 @@ class AssetManager {
 
 		$this->register_carousel();
 
+		// AUI file inputs are Bootstrap 5 markup now; the handle stays for code that still enqueues it or prints BS4 .custom-file markup.
 		wp_register_script( 'aui-custom-file-input', $this->url . 'assets/js/bs-custom-file-input.min.js', [ 'jquery' ], $this->version, true );
 		wp_add_inline_script( 'aui-custom-file-input', $this->inline_script_file_browser() );
 
@@ -259,6 +260,12 @@ class AssetManager {
 		}
 
 		$content_basename = basename( $content_dir );
+
+		// A symlinked plugin resolves outside wp-content; plugins_url() maps it back.
+		if ( false === strpos( $plugin_dir, '/' . $content_basename . '/' ) ) {
+			return trailingslashit( plugins_url( '', AYECODE_UI_PLUGIN_FILE ) );
+		}
+
 		$after_content    = substr( $plugin_dir, strpos( $plugin_dir, '/' . $content_basename . '/' ) + strlen( '/' . $content_basename . '/' ) );
 
 		$url = trailingslashit( $content_url ) . $after_content;
@@ -333,9 +340,6 @@ class AssetManager {
 			}
 			.bs-tooltip-top .arrow{
 				margin-left:0px;
-			}
-			.custom-switch input[type=checkbox]{
-				display:none;
 			}
 			.edit-post-sidebar input[type=color].components-text-control__input{
 				padding: 0;

@@ -156,22 +156,23 @@ class SettingsOrchestrator {
 		// The eight theme colors must match the compiled assets/css/ayecode-ui.css and
 		// the BlockStrap theme.json palette: a palette color equal to its value here is
 		// left to the stylesheet on the front end, while the editor always maps it.
-		define( 'AUI_PRIMARY_COLOR_ORIGINAL', '#2775b0' );
-		define( 'AUI_SECONDARY_COLOR_ORIGINAL', '#6c727f' );
-		define( 'AUI_INFO_COLOR_ORIGINAL', '#3d7a81' );
-		define( 'AUI_WARNING_COLOR_ORIGINAL', '#fc9231' );
-		define( 'AUI_DANGER_COLOR_ORIGINAL', '#dc3838' );
-		define( 'AUI_SUCCESS_COLOR_ORIGINAL', '#33b36b' );
-		define( 'AUI_LIGHT_COLOR_ORIGINAL', '#fff' );
-		define( 'AUI_DARK_COLOR_ORIGINAL', '#1d2735' );
-		define( 'AUI_WHITE_COLOR_ORIGINAL', '#fff' );
-		define( 'AUI_PURPLE_COLOR_ORIGINAL', '#ad6edd' );
-		define( 'AUI_SALMON_COLOR_ORIGINAL', '#ff977a' );
-		define( 'AUI_CYAN_COLOR_ORIGINAL', '#35bdff' );
-		define( 'AUI_GRAY_COLOR_ORIGINAL', '#ced4da' );
-		define( 'AUI_INDIGO_COLOR_ORIGINAL', '#502c6c' );
-		define( 'AUI_ORANGE_COLOR_ORIGINAL', '#orange' );
-		define( 'AUI_BLACK_COLOR_ORIGINAL', '#000' );
+		// Another copy of this package may have defined these already.
+		defined( 'AUI_PRIMARY_COLOR_ORIGINAL' ) || define( 'AUI_PRIMARY_COLOR_ORIGINAL', '#2775b0' );
+		defined( 'AUI_SECONDARY_COLOR_ORIGINAL' ) || define( 'AUI_SECONDARY_COLOR_ORIGINAL', '#6c727f' );
+		defined( 'AUI_INFO_COLOR_ORIGINAL' ) || define( 'AUI_INFO_COLOR_ORIGINAL', '#3d7a81' );
+		defined( 'AUI_WARNING_COLOR_ORIGINAL' ) || define( 'AUI_WARNING_COLOR_ORIGINAL', '#fc9231' );
+		defined( 'AUI_DANGER_COLOR_ORIGINAL' ) || define( 'AUI_DANGER_COLOR_ORIGINAL', '#dc3838' );
+		defined( 'AUI_SUCCESS_COLOR_ORIGINAL' ) || define( 'AUI_SUCCESS_COLOR_ORIGINAL', '#33b36b' );
+		defined( 'AUI_LIGHT_COLOR_ORIGINAL' ) || define( 'AUI_LIGHT_COLOR_ORIGINAL', '#fff' );
+		defined( 'AUI_DARK_COLOR_ORIGINAL' ) || define( 'AUI_DARK_COLOR_ORIGINAL', '#1d2735' );
+		defined( 'AUI_WHITE_COLOR_ORIGINAL' ) || define( 'AUI_WHITE_COLOR_ORIGINAL', '#fff' );
+		defined( 'AUI_PURPLE_COLOR_ORIGINAL' ) || define( 'AUI_PURPLE_COLOR_ORIGINAL', '#ad6edd' );
+		defined( 'AUI_SALMON_COLOR_ORIGINAL' ) || define( 'AUI_SALMON_COLOR_ORIGINAL', '#ff977a' );
+		defined( 'AUI_CYAN_COLOR_ORIGINAL' ) || define( 'AUI_CYAN_COLOR_ORIGINAL', '#35bdff' );
+		defined( 'AUI_GRAY_COLOR_ORIGINAL' ) || define( 'AUI_GRAY_COLOR_ORIGINAL', '#ced4da' );
+		defined( 'AUI_INDIGO_COLOR_ORIGINAL' ) || define( 'AUI_INDIGO_COLOR_ORIGINAL', '#502c6c' );
+		defined( 'AUI_ORANGE_COLOR_ORIGINAL' ) || define( 'AUI_ORANGE_COLOR_ORIGINAL', '#orange' );
+		defined( 'AUI_BLACK_COLOR_ORIGINAL' ) || define( 'AUI_BLACK_COLOR_ORIGINAL', '#000' );
 
 		if ( ! defined( 'AUI_PRIMARY_COLOR' ) ) {
 			define( 'AUI_PRIMARY_COLOR', AUI_PRIMARY_COLOR_ORIGINAL ); }

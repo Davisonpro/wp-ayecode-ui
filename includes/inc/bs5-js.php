@@ -216,6 +216,8 @@
 			const config = aui_get_choices_config(select);
 			// Kept on the element so other scripts can change the selection through it.
 			select.auiChoices = new Choices(select, config);
+			// A 2.x copy runs select2 over this class; Choices owns the select now.
+			select.classList.remove('aui-select2');
 		});
 	}
 

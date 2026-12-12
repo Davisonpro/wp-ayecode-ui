@@ -3,6 +3,11 @@
 All notable changes to the AyeCode UI will be documented in this file.
 
 ## [3.0.3-beta] - 2026-TBD
+- File inputs and switches output Bootstrap 5 markup: a file input is a `form-control` with a `form-label` above it instead of the Bootstrap 4 `custom-file` wrap, and a switch input has `role="switch"` - FIXED
+- A site carrying a 2.x copy of this package alongside 3.0 no longer fails with "Cannot redeclare aui_bs_convert_sd_output()", and only the newer copy loads - FIXED
+- Enhanced selects are no longer wrapped by select2 as well as Choices when a 2.x copy of this package runs on the same page - FIXED
+- Color constants are not defined a second time when another copy of this package has defined them already - FIXED
+- Styles and scripts load when the plugin folder is a symlink to a path outside wp-content, where their URLs pointed at a broken path - FIXED
 - Enhanced selects keep their Choices instance on the element as `select.auiChoices`, so other scripts can change the selection and have the visible label follow - ADDED
 - Toast title and body are limited to the HTML Bootstrap allows in tooltips and popovers (`bootstrap.Tooltip.Default.allowList`) plus `data-*` attributes, with scripts, styles, event handlers and unsafe link targets removed - CHANGED
 - Select fields in wp-admin keep the theme text color on hover and focus, where wp-admin forced dark text that was unreadable in dark mode - FIXED

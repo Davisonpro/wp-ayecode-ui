@@ -91,7 +91,8 @@ class Input {
 				'label_col'  => $args['label_col'],
 			);
 
-			if ( $args['label_type'] === 'floating' && $type !== 'checkbox' ) {
+			// Bootstrap 5 has no floating label for a file input, so it keeps a label above the field.
+			if ( $args['label_type'] === 'floating' && $type !== 'checkbox' && $type !== 'file' ) {
 				$label_after         = true;
 				$args['placeholder'] = ' ';
 			}
@@ -118,10 +119,7 @@ class Input {
 
 			$clear_function = 'jQuery(this).parent().parent().find(\'input\').val(\'\');';
 
-			if ( $type === 'file' ) {
-				$label_after    = true;
-				$args['class'] .= ' custom-file-input ';
-			} elseif ( $type === 'checkbox' ) {
+			if ( $type === 'checkbox' ) {
 				$label_after    = true;
 				$args['class'] .= ' form-check-input c-pointer ';
 			} elseif ( $type === 'datepicker' || $type === 'timepicker' ) {
@@ -181,6 +179,9 @@ class Input {
 			if ( ( $type === 'checkbox' || $type === 'radio' ) && $args['checked'] ) {
 				$output .= ' checked ';
 			}
+			if ( $type === 'checkbox' && $args['switch'] ) {
+				$output .= ' role="switch" ';
+			}
 			if ( ! empty( $args['validation_text'] ) ) {
 				$output .= ' oninvalid="setCustomValidity(\'' . esc_js( $args['validation_text'] ) . '\')" ';
 				$output .= ' onchange="try{setCustomValidity(\'\')}catch(e){}" ';
@@ -219,9 +220,7 @@ class Input {
 
 			if ( ! empty( $args['label'] ) ) {
 				$label_base_class = '';
-				if ( $type === 'file' ) {
-					$label_base_class = ' custom-file-label';
-				} elseif ( $type === 'checkbox' ) {
+				if ( $type === 'checkbox' ) {
 					if ( ! empty( $args['label_force_left'] ) ) {
 						$label_args['title'] = wp_kses_post( $args['help_text'] );
 						$help_text           = '';
@@ -241,14 +240,7 @@ class Input {
 				$output .= $label . $help_text;
 			}
 
-			if ( $type === 'file' ) {
-				$output = self::wrap(
-					array(
-						'content' => $output,
-						'class'   => 'mb-3 custom-file',
-					)
-				);
-			} elseif ( $type === 'checkbox' ) {
+			if ( $type === 'checkbox' ) {
 				$label_args['title'] = $args['label'];
 				$label_col           = Helper::get_column_class( $args['label_col'], 'label' );
 				$label               = ! empty( $args['label_force_left'] ) ? self::label( $label_args, 'cb' ) : '<div class="' . $label_col . ' col-form-label"></div>';
@@ -298,7 +290,7 @@ class Input {
 
 			if ( ! $args['no_wrap'] ) {
 				$fg_class         = ! empty( $args['form_group_class'] ) ? esc_attr( $args['form_group_class'] ) : 'mb-3';
-				$form_group_class = $args['label_type'] === 'floating' && $type !== 'checkbox' ? 'form-floating' : $fg_class;
+				$form_group_class = $args['label_type'] === 'floating' && $type !== 'checkbox' && $type !== 'file' ? 'form-floating' : $fg_class;
 				$wrap_class       = $args['label_type'] === 'horizontal' ? $form_group_class . ' row' : $form_group_class;
 				$wrap_class       = ! empty( $args['wrap_class'] ) ? $wrap_class . ' ' . $args['wrap_class'] : $wrap_class;
 				$wrap_class      .= $toggle_in_wrap ? ' password-toggle' : '';
