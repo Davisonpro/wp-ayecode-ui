@@ -15,9 +15,7 @@
  */
 if ( ! function_exists( 'aui_bs_convert_sd_output' ) ) {
 	function aui_bs_convert_sd_output( $output, $instance = '', $args = '', $sd = '' ) {
-		// A Super Duper block that wraps other blocks runs this filter over its whole
-		// output, children included, so a child inside one converts twice or more. Skip
-		// the child: the outermost Super Duper ancestor converts the subtree once.
+		// The outermost Super Duper ancestor already converts its children.
 		if ( aui_bs_has_sd_ancestor() ) {
 			return $output;
 		}

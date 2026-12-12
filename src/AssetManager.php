@@ -161,7 +161,7 @@ class AssetManager {
 
 		$this->register_carousel();
 
-		// AUI file inputs are Bootstrap 5 markup now; the handle stays for code that still enqueues it or prints BS4 .custom-file markup.
+		// Kept registered for code that still enqueues it.
 		wp_register_script( 'aui-custom-file-input', $this->url . 'assets/js/bs-custom-file-input.min.js', [ 'jquery' ], $this->version, true );
 		wp_add_inline_script( 'aui-custom-file-input', $this->inline_script_file_browser() );
 

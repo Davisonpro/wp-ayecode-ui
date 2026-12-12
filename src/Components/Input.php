@@ -91,7 +91,7 @@ class Input {
 				'label_col'  => $args['label_col'],
 			);
 
-			// Bootstrap 5 has no floating label for a file input, so it keeps a label above the field.
+			// Bootstrap 5 has no floating file input.
 			if ( $args['label_type'] === 'floating' && $type !== 'checkbox' && $type !== 'file' ) {
 				$label_after         = true;
 				$args['placeholder'] = ' ';
