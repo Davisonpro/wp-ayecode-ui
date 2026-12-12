@@ -16,12 +16,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * SettingsOrchestrator class.
  *
- * Initialises settings, defines color constants, registers body classes,
- * delegates to AssetManager/Customizer/Admin, and exposes builder-detection
- * utilities used by other packages.
+ * Initialises settings, defines color constants, body classes and builder detection.
  *
- * All WordPress hook registrations live in {@see Loader}; this class contains
- * only business logic.
+ * All hook registrations live in {@see Loader}.
  */
 class SettingsOrchestrator {
 
@@ -94,7 +91,7 @@ class SettingsOrchestrator {
 	}
 
 	/**
-	 * Constructor — initialises sub-class instances; no hook registrations.
+	 * Constructor; initialises sub-class instances, no hooks.
 	 */
 	private function __construct() {
 		$this->settings      = Settings::instance();
@@ -104,8 +101,7 @@ class SettingsOrchestrator {
 	/**
 	 * Run initialisation tasks hooked to `init`.
 	 *
-	 * Defines color constants, registers body-class filters, includes conversion
-	 * utilities, and sets up conditional frontend asset hooks based on load mode.
+	 * Defines color constants, body-class filters and the load-mode asset hooks.
 	 *
 	 * @return void
 	 */
@@ -153,10 +149,7 @@ class SettingsOrchestrator {
 	 * @return void
 	 */
 	private function define_color_constants(): void {
-		// The eight theme colors must match the compiled assets/css/ayecode-ui.css and
-		// the BlockStrap theme.json palette: a palette color equal to its value here is
-		// left to the stylesheet on the front end, while the editor always maps it.
-		// Another copy of this package may have defined these already.
+		// Must match ayecode-ui.css and the BlockStrap theme.json palette; may already be defined.
 		defined( 'AUI_PRIMARY_COLOR_ORIGINAL' ) || define( 'AUI_PRIMARY_COLOR_ORIGINAL', '#2775b0' );
 		defined( 'AUI_SECONDARY_COLOR_ORIGINAL' ) || define( 'AUI_SECONDARY_COLOR_ORIGINAL', '#6c727f' );
 		defined( 'AUI_INFO_COLOR_ORIGINAL' ) || define( 'AUI_INFO_COLOR_ORIGINAL', '#3d7a81' );
@@ -263,11 +256,7 @@ class SettingsOrchestrator {
 	/**
 	 * Get the palette colors added on top of the theme's own palette.
 	 *
-	 * That is the colors the user added in Global Styles, and the colors a design kit
-	 * adds, which reach WordPress as theme palette colors because the kit's theme.json
-	 * is layered over the theme's. They are offered in the block color pickers and get
-	 * classes written for them; the theme's own extra colors, such as purple or gray,
-	 * are left to WordPress's has-*-color classes.
+	 * Covers user-added and design kit colors; the theme's own extras use has-*-color classes.
 	 *
 	 * @return array<string, array{name: string, color: string}> Colors keyed by slug.
 	 */
@@ -276,8 +265,7 @@ class SettingsOrchestrator {
 		$base    = self::get_theme_palette_slugs();
 		$added   = [];
 
-		// Without the theme's own list there is no telling a kit color from a theme
-		// one, so only the user's colors count.
+		// Without the theme's own list a kit color cannot be told from a theme one.
 		$origins = $base ? [ 'theme', 'custom' ] : [ 'custom' ];
 
 		foreach ( $origins as $origin ) {
@@ -350,7 +338,7 @@ class SettingsOrchestrator {
 	}
 
 	/**
-	 * Delegate to Settings::register_settings() — called on `admin_init`.
+	 * Delegate to Settings::register_settings(), called on `admin_init`.
 	 *
 	 * @return void
 	 */
@@ -397,9 +385,7 @@ class SettingsOrchestrator {
 		$this->asset_manager->enqueue_iconpicker();
 	}
 
-	// =========================================================================
-	// Builder & preview detection utilities
-	// =========================================================================
+	// Builder and preview detection.
 
 	/**
 	 * Check whether the active theme is a block (FSE) theme.
@@ -529,7 +515,7 @@ class SettingsOrchestrator {
 	}
 
 	/**
-	 * General preview detection — returns true if any supported page-builder is active.
+	 * General preview detection: true if any supported page-builder is active.
 	 *
 	 * @return bool
 	 */

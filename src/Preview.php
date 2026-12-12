@@ -12,9 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * The test page at /?preview-aui: every Bootstrap component and AyeCode UI extra on one
- * page, inside the active theme, to check for regressions by eye (and later by
- * screenshot). Only administrators can open it; for anyone else the parameter is ignored.
+ * The test page at /?preview-aui: every component on one page, inside the active theme. Admin only.
  *
  * Per request options, never saved:
  * - aui-css=compatibility|core  CSS mode to preview
@@ -22,8 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * - aui-static=1                no transitions or animations, for screenshots
  * - aui-section=forms           one section only
  *
- * Other plugins add their own sections through the ayecode_ui_preview_sections filter.
- * Hooks are registered by Loader.
+ * Other plugins add sections through the ayecode_ui_preview_sections filter.
  */
 class Preview {
 
@@ -327,9 +324,7 @@ class Preview {
 		/**
 		 * Filter the test page sections, to add a plugin's own.
 		 *
-		 * Each section is keyed by an id (used as its anchor) and has a title and a
-		 * callback that prints its markup. The page wraps the output in .bsui, so plain
-		 * Bootstrap markup works in both CSS modes.
+		 * Each section is keyed by an id and has a title and a callback that prints its markup.
 		 *
 		 * @param array<string, array{title: string, callback: callable}> $sections The sections.
 		 */

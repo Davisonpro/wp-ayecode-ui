@@ -2,7 +2,7 @@
 	/**
 	 * An AUI bootstrap adaptation of GreedyNav.js ( by Luke Jackson ).
 	 *
-	 * Simply add the class `greedy` to any <nav> menu and it will do the rest.
+	 * Add the class `greedy` to any <nav> menu and it will do the rest.
 	 * Licensed under the MIT license - http://opensource.org/licenses/MIT
 	 * @ver 0.0.1
 	 */
@@ -216,8 +216,6 @@
 			const config = aui_get_choices_config(select);
 			// Kept on the element so other scripts can change the selection through it.
 			select.auiChoices = new Choices(select, config);
-			// A 2.x copy runs select2 over this class; Choices owns the select now.
-			select.classList.remove('aui-select2');
 		});
 	}
 
@@ -443,16 +441,7 @@
 	/**
 	 * Initializes all icon pickers on the page.
 	 *
-	 * Icon libraries are configured via window.ayecodeFASettings which is set via
-	 * wp_add_inline_script in class-aui-asset-manager.php.
-	 *
-	 * To add custom icon libraries, use the 'aui_iconpicker_libraries' filter:
-	 *
-	 * add_filter('aui_iconpicker_libraries', function($libraries) {
-	 *     $uploads = wp_upload_dir();
-	 *     $libraries[] = $uploads['baseurl'] . '/ayecode-icon-cache/custom-icons.json';
-	 *     return $libraries;
-	 * });
+	 * Libraries come from window.ayecodeFASettings; add more with the 'aui_iconpicker_libraries' filter.
 	 *
 	 * @param {string} [wrapperSelector] defaults to '.input-group'
 	 * @param {boolean} [force] destroy & re-init if true
@@ -498,9 +487,7 @@
 					addon.innerHTML = <?php echo wp_json_encode( ayecode_get_icon( 'fas fa-icons' ) ); ?>; // Fallback icon
 				}
 
-				// Instantiate our new AyeCodeIconPicker on the addon
-				// The icon picker will automatically use window.ayecodeFASettings if available,
-				// otherwise it will use its built-in defaults (Font Awesome libraries)
+				// Uses window.ayecodeFASettings if set, else the built-in Font Awesome libraries.
 				var picker = new AyeCodeIconPicker('#' + addon.id, {
 					// Define what happens when an icon is selected
 					onSelect: function(jsonIconData) {
@@ -843,16 +830,13 @@
 			});
 		});
 
-		// run now once on init
 		document.querySelectorAll('.carousel-multiple-items').forEach(function(el) {
 			aui_carousel_maybe_show_multiple_items(el);
 		});
 	}
 
 	/**
-	 * Converts Bootstrap 5 dropdowns to open on hover, while maintaining full keyboard
-	 * accessibility. This script waits for the DOM to be fully loaded before running
-	 * to prevent race conditions with Bootstrap's own initialization.
+	 * Opens Bootstrap 5 dropdowns on hover, keeping keyboard access; waits for the DOM.
 	 */
 	function init_nav_sub_menus() {
 		// Only run on non-touch devices
@@ -951,8 +935,7 @@
 	/**
 	 * Open a lightbox when an embed item is clicked.
 	 *
-	 * The modal opens at once with a spinner; the gallery itself is built by
-	 * aui_lightbox_open() in assets/js/aui-carousel.min.js once that has loaded.
+	 * The gallery is built by aui_lightbox_open() in aui-carousel.min.js once that loads.
 	 */
 	function aui_lightbox_embed(link, ele) {
 		if (ele && ele.preventDefault) {
@@ -1066,7 +1049,7 @@
 		$aui_toast_icons[ $aui_toast_type ] = trim( preg_replace( '/\s*\R\s*|^\s*<\?xml.*?\?>\s*/s', ' ', ayecode_get_icon( $aui_toast_icon ) ) );
 	}
 
-	// The style and position settings are for the front end, wp-admin keeps the default look so save notices stay where they are expected.
+	// Style and position apply to the front end only; wp-admin keeps the default so notices stay put.
 	$aui_toast_defaults = [
 		'style'      => is_admin() ? 'default' : \AyeCode\UI\Settings::instance()->get( 'toast_style', 'default' ),
 		'placement'  => is_admin() ? 'bottom-end' : \AyeCode\UI\Settings::instance()->get( 'toast_position', 'bottom-end' ),
@@ -1090,9 +1073,7 @@
 	/**
 	 * Reduce toast text to the markup Bootstrap allows in tooltips and popovers.
 	 *
-	 * The tags and attributes come from bootstrap.Tooltip.Default.allowList, so one list rules all three
-	 * and extending it there extends it here. On top of it toasts keep data-* attributes, which action
-	 * buttons use. Other elements are unwrapped to their text and anything that can run is dropped.
+	 * Allowed tags come from bootstrap.Tooltip.Default.allowList plus data-*; other elements are unwrapped.
 	 *
 	 * @param {string} html
 	 * @return {string}
@@ -1129,7 +1110,7 @@
 					if (!allowed(rules, key)) {
 						child.removeAttribute(attr.name);
 					} else if (links.indexOf(key) > -1) {
-						// Browsers ignore whitespace and control characters inside a scheme, so judge the link without them.
+						// Browsers ignore whitespace and control characters in a scheme, so strip them before judging.
 						var url = attr.value.split('').filter(function(c) { return c.charCodeAt(0) > 32; }).join('');
 						var colon = url.indexOf(':'), stop = url.search(new RegExp('[/?#]'));
 						if (colon > -1 && (stop < 0 || colon < stop) && schemes.indexOf(url.slice(0, colon + 1).toLowerCase()) < 0) {
@@ -1163,7 +1144,7 @@
 		if (!d.icons[color]) { color = ''; }
 		var urgent = 'danger' === color || 'warning' === color;
 
-		// No time given: errors wait to be closed, warnings get longer, the rest get reading time for their length.
+		// No time given: errors wait to be closed, warnings last longer, the rest scale with length.
 		if ($time == null || $time === '') {
 			if ('danger' === color) {
 				$time = 0;
@@ -1202,8 +1183,7 @@
 			outer.appendChild(container);
 		}
 
-		// build toast element
-		// Solid and outline need a type to take their color from, without one they fall back to the default look.
+		// Solid and outline need a type for their color; without one they use the default look.
 		var outline = 'outline' === d.style && color, inverted = 'inverted' === d.style;
 		// The default and inverted looks: the icon in a tinted square beside the text.
 		var media = !solid && !outline;
@@ -1212,7 +1192,7 @@
 		toastEl.id = uniqid;
 		toastEl.className = 'toast fade bg-opacity-90 position-relative overflow-hidden ' + (solid ? 'text-bg-' + color + ' border-0' : 'bg-body' + (outline ? ' border-2 border-' + color : ' rounded-4 p-3'));
 		if (inverted && media) {
-			// The opposite color mode to the page as it is when the toast opens, so the toast and everything in it flips together.
+			// The opposite color mode to the page, so the toast and its contents flip together.
 			toastEl.setAttribute('data-bs-theme', 'dark' === document.documentElement.getAttribute('data-bs-theme') ? 'light' : 'dark');
 			toastEl.className += ' text-body';
 		}
@@ -1240,7 +1220,7 @@
 			row.appendChild(iconEl);
 		}
 
-		// With a title and a body the title heads the toast, otherwise whichever is set is the whole message on one row.
+		// A title and a body make a headed toast; otherwise one row.
 		var textEl = document.createElement(both && !media ? 'span' : 'div');
 		if (media) {
 			textEl.className = 'flex-grow-1';
@@ -1286,8 +1266,7 @@
 			toastEl.appendChild(bodyEl);
 		}
 
-		// A line along the bottom that drains while the toast counts down. Bootstrap restarts
-		// the full delay when the pointer or focus leaves, so the line restarts with it.
+		// Progress line drains with the countdown; Bootstrap restarts the delay on leave, so it restarts too.
 		if ($time > 0 && toastEl.animate) {
 			var bar = document.createElement('div');
 			// No width class: w-100 is !important, which an animation cannot override.
@@ -1307,7 +1286,7 @@
 			});
 		}
 
-		// The same id still on screen is swapped where it sits, so a repeat does not blink out and back in.
+		// The same id on screen is swapped in place, so a repeat does not blink.
 		var existing = $id ? document.getElementById($id) : null;
 		var swap = existing && existing.parentNode === container && existing.classList.contains('show');
 		if (swap) {
@@ -1412,10 +1391,8 @@
 
 
 	/**
-	 * Entrance animations (.aui-reveal): add .aui-revealed when a block first scrolls into
-	 * view, which the CSS transitions in, then drop both classes so the block's own
-	 * transitions apply again. One observer for the page, and observing a block twice is a
-	 * no-op, so this is safe to call again after ajax content is added.
+	 * Entrance animations (.aui-reveal): add .aui-revealed on first scroll into view, then drop both classes.
+	 * One observer serves the page; re-observing is a no-op, so it is safe after ajax content.
 	 */
 	var aui_reveal_observer = null;
 	function aui_init_reveal() {
@@ -1452,8 +1429,7 @@
 		els.forEach((el) => aui_reveal_observer.observe(el));
 	}
 
-	// Entrance animations start as soon as the page is parsed, not on load, so blocks on
-	// the first screen are not held hidden while images load.
+	// Start once the page is parsed, not on load, so first-screen blocks are not held hidden by images.
 	if (document.readyState === 'loading') {
 		document.addEventListener('DOMContentLoaded', aui_init_reveal);
 	} else {

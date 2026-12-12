@@ -92,7 +92,7 @@ class Input {
 			);
 
 			// Bootstrap 5 has no floating file input.
-			if ( $args['label_type'] === 'floating' && $type !== 'checkbox' && $type !== 'file' ) {
+			if ( 'floating' === $args['label_type'] && 'checkbox' !== $type && 'file' !== $type ) {
 				$label_after         = true;
 				$args['placeholder'] = ' ';
 			}
@@ -110,8 +110,7 @@ class Input {
 			$password_toggle = $type === 'password' && $args['password_toggle'] && ! $args['input_group_right'];
 			// Floating labels keep the button in the .form-floating wrap, as the label must follow the input there.
 			$toggle_in_wrap = $password_toggle && $args['label_type'] === 'floating' && ! $args['no_wrap'];
-			// Beside an input group addon the .input-group is the toggle wrap, as an extra div would break its flex sizing.
-			// The input is then no longer the group's last child, so its end corners are rounded back.
+			// Beside an input group addon the .input-group is the toggle wrap; round the end corners back.
 			$toggle_in_group = $password_toggle && $args['input_group_left'] && ! $args['input_group_left_inside'];
 			if ( $toggle_in_group ) {
 				$args['class'] .= ' rounded-end';
@@ -290,7 +289,7 @@ class Input {
 
 			if ( ! $args['no_wrap'] ) {
 				$fg_class         = ! empty( $args['form_group_class'] ) ? esc_attr( $args['form_group_class'] ) : 'mb-3';
-				$form_group_class = $args['label_type'] === 'floating' && $type !== 'checkbox' && $type !== 'file' ? 'form-floating' : $fg_class;
+				$form_group_class = 'floating' === $args['label_type'] && 'checkbox' !== $type && 'file' !== $type ? 'form-floating' : $fg_class;
 				$wrap_class       = $args['label_type'] === 'horizontal' ? $form_group_class . ' row' : $form_group_class;
 				$wrap_class       = ! empty( $args['wrap_class'] ) ? $wrap_class . ' ' . $args['wrap_class'] : $wrap_class;
 				$wrap_class      .= $toggle_in_wrap ? ' password-toggle' : '';
@@ -1047,8 +1046,7 @@ class Input {
 	/**
 	 * Wrap a field in its input group addons.
 	 *
-	 * Addons on both sides with the same placement share one group; nesting one
-	 * .input-group inside another breaks the layout.
+	 * Addons on both sides with the same placement share one group; nested groups break the layout.
 	 *
 	 * @param string $output     The field markup.
 	 * @param array  $args       The field arguments.

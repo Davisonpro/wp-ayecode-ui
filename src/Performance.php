@@ -12,25 +12,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Skips WordPress work a BlockStrap site never uses on a visitor's page.
  *
- * Two opt-in switches, both off by default, both front end only. The editor,
- * the REST API, AJAX, WP-CLI and Customizer previews always register every
- * widget and every block, so nothing an admin sees changes.
- *
- * Widgets: WordPress registers its 18 built-in widgets on every request and
- * builds them all, although a block theme renders no widget area. About 120 KB
- * a page.
- *
- * Core blocks: WordPress registers 116 core block types on every request, with a
- * style handle each and theme.json metadata for each, although a BlockStrap page
- * is built from BlockStrap and GeoDirectory blocks and uses a few dozen core
- * ones. Registering only the enabled types is about 560 KB a page. A block that
- * is not enabled still saves in the editor; on the page it renders its saved
- * HTML without its block styles, and a dynamic block renders nothing. Such
- * blocks are recorded so the settings page can list them with a one click fix.
- *
- * Available only when the BlockStrap theme and the BlockStrap Blocks plugin are
- * active: the default block list is drawn from the templates, parts, patterns
- * and kits they ship.
+ * Opt-in switches for widgets and core blocks, front end only.
+ * A core block that is not enabled renders without its styles, or not at all if dynamic.
  *
  * @since 3.0.3
  */
@@ -49,11 +32,8 @@ final class Performance {
 	const ALWAYS = [ 'template-skip-link' ];
 
 	/**
-	 * Core blocks the BlockStrap theme, the BlockStrap Blocks plugin, the kits and
-	 * GeoDirectory's templates use, found by scanning every template, part,
-	 * pattern and kit file they ship plus a site's saved content (2026-11-08);
-	 * tools/block-audit/audit.php scan reports a shipped file that uses one outside it.
-	 * Keep in step with those files.
+	 * Core blocks used by BlockStrap, its kits and GeoDirectory templates (scanned 2026-11-08).
+	 * Keep in step with tools/block-audit/audit.php scan.
 	 */
 	const DEFAULT_BLOCKS = [
 		// Structure.
@@ -173,10 +153,7 @@ final class Performance {
 		$settings = Settings::instance()->get_settings();
 
 		if ( 'on' === ( $settings['frontend_widgets'] ?? 'off' ) ) {
-			// Core registers its widgets at init 1 and the factory builds them at
-			// widgets_init 100. Fire the hook ourselves so everything hooked to it,
-			// Super Duper's block registry included, still runs; only the 18 core
-			// widget classes stay out.
+			// Fire widgets_init ourselves so hooked code (Super Duper's block registry) still runs.
 			add_action( 'init', [ $this, 'unhook_core_widgets' ], 0 );
 			add_filter( 'load_default_widgets', '__return_false' );
 			add_action( 'init', [ $this, 'fire_widgets_init' ], 1 );
@@ -234,8 +211,7 @@ final class Performance {
 	/**
 	 * Register only the enabled core block types.
 	 *
-	 * Static blocks come from core's list; dynamic blocks each hook init on their own
-	 * as register_block_core_<name>, so the ones not enabled are unhooked.
+	 * Dynamic blocks hook init as register_block_core_<name>, so disabled ones are unhooked.
 	 *
 	 * @return void
 	 */

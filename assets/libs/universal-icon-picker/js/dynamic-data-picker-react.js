@@ -1,13 +1,8 @@
 /**
  * Dynamic Data Picker for WordPress - PORTAL VERSION
  *
- * The modal is rendered through a React Portal so it displays over the entire
- * editor, including within the Site Editor's iframe.
- *
- * Tags, their args and the shared modifiers come from the ayecode/v3/dynamic-data
- * REST endpoint (wp-super-duper), fetched the first time the modal opens. Tags with
- * args open a configure pane; the tag string itself is written by
- * window.sdDynamicDataGrammar so it always matches what the PHP parser reads.
+ * Rendered through a React Portal so the modal covers the whole editor, Site Editor iframe included.
+ * Tags come from the ayecode/v3/dynamic-data REST endpoint; sdDynamicDataGrammar writes the tag.
  */
 (function(wp) {
     if (!wp || !wp.element) return;
@@ -22,8 +17,7 @@
      * ------------------------------------------------------------------------
      */
 
-    // Used when the schema endpoint is missing, i.e. an older Super Duper copy won
-    // the version negotiation. Plain tags only, so there is nothing to configure.
+    // Fallback when an older Super Duper copy wins and lacks the schema endpoint: plain tags only.
     const LEGACY_TAGS = {
         post: ['Post', [['post_title', 'Post Title'], ['post_id', 'Post ID'], ['post_url', 'Post URL'], ['post_slug', 'Post Slug'], ['post_content', 'Post Content'], ['post_excerpt', 'Post Excerpt'], ['post_date', 'Post Date'], ['post_modified_date', 'Post Modified Date'], ['post_status', 'Post Status'], ['post_type', 'Post Type'], ['comment_count', 'Comment Count'], ['comments_link', 'Comments Link']]],
         featured_image: ['Featured Image', [['featured_image_url', 'Image URL'], ['featured_image_id', 'Image ID'], ['featured_image_alt', 'Alt Text'], ['featured_image_title', 'Title'], ['featured_image_caption', 'Caption']]],
@@ -62,8 +56,7 @@
         return editor && editor[fn] ? editor[fn]() : null;
     }
 
-    // Previews run against the post being edited. In the Site Editor the "post" is a
-    // template whose ID is a string, so there is none to preview against.
+    // In the Site Editor the "post" is a template with a string ID, so there is nothing to preview.
     function previewPostId() {
         const id = editorSelect('getCurrentPostId');
         return typeof id === 'number' && id > 0 ? id : 0;
@@ -190,8 +183,7 @@
                 }
                 return el('div', { className: 'mb-3' }, label,
                     el('select', { id, className: 'form-select', value: value || '', onChange: (e) => onChange(e.target.value) },
-                        // Without an empty option the browser shows the first option while the tag
-                        // has no value, and an optional arg could never be cleared again.
+                        // The empty option lets an optional arg be cleared.
                         (!value || !field.required) && !options.some((o) => o.value === '') ? el('option', { value: '' }, field.placeholder || __('Select…')) : null,
                         // Keep a saved value selectable even if the source no longer lists it.
                         value && !options.some((o) => o.value === value) ? el('option', { value }, value) : null,
@@ -408,10 +400,7 @@
      * 5. The Modal Component
      * ------------------------------------------------------------------------
      *
-     * Props: isOpen, onClose, onSelect( tagString ), and optionally initialTag,
-     * an existing tag string to open straight in the configure pane, and returns,
-     * a kind of value (or an array of them: text, html, url, number) to limit the
-     * tags to, for a field that can only take that kind.
+     * Props: isOpen, onClose, onSelect( tagString ), initialTag, returns (limits tags to a value kind).
      */
     function DynamicDataModal({ isOpen, onClose, onSelect, initialTag, returns }) {
         const [schema, setSchema] = useState(null);
@@ -534,9 +523,7 @@
      * ------------------------------------------------------------------------
      */
     /**
-     * Props: onSelect( tagString ), style, and optionally getInitialTag, called on
-     * click to return the tag string at the field's caret so it opens for editing,
-     * and returns, passed on to the modal.
+     * Props: onSelect( tagString ), style, getInitialTag (tag at the caret, to edit) and returns.
      */
     function DynamicDataPicker(props) {
         const [isModalOpen, setModalOpen] = useState(false);

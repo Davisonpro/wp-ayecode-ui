@@ -11,13 +11,7 @@
  * @since 1.0.1 Bail with `return` instead of `exit`, so composer CLI tooling survives.
  */
 
-// Bail if accessed directly.
-//
-// `return`, not `exit`: this file is a composer `autoload.files` entry, so it runs
-// on every `require vendor/autoload.php` including CLI tooling (phpcs, phpunit,
-// phpstan) where ABSPATH is undefined. `exit` there terminates the calling tool
-// with status 0 and no output, so the run looks clean while doing nothing. A
-// top-level `return` still halts this file when it is requested directly.
+// `return`, not `exit`: composer loads this file in CLI tools, which `exit` would end silently.
 if ( ! defined( 'ABSPATH' ) ) {
 	return;
 }
@@ -51,14 +45,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	 * Step 1: Version Negotiation (Priority 1)
 	 */
 	add_action( 'plugins_loaded', function () use ( $registry_key, $this_version, $this_path ) {
-		// A 2.x copy never writes this registry, so claim it on its behalf and let one win.
-		if ( empty( $GLOBALS[ $registry_key ] ) && class_exists( 'AyeCode_UI_Settings' ) ) {
-			$GLOBALS[ $registry_key ] = [
-				'version' => defined( 'AYECODE_UI_VERSION' ) ? AYECODE_UI_VERSION : '0',
-				'path'    => '',
-			];
-		}
-
 		if ( empty( $GLOBALS[ $registry_key ] ) || version_compare( $this_version, $GLOBALS[ $registry_key ]['version'], '>' ) ) {
 			$GLOBALS[ $registry_key ] = [
 				'version' => $this_version,

@@ -2,8 +2,7 @@
 /**
  * AyeCode UI test page, inside the active theme.
  *
- * The content is built before the theme's header so everything it enqueues is in the
- * head, as a block theme's own template canvas does.
+ * Content is built before the theme header so what it enqueues lands in the head.
  *
  * @package AyeCode\UI
  */

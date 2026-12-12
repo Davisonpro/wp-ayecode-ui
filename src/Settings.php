@@ -100,9 +100,7 @@ class Settings {
 	/**
 	 * Sanitize the settings array before it is stored.
 	 *
-	 * Known keys are sanitized according to the value they hold. Unknown keys are
-	 * kept but run through a generic text sanitizer, so that settings added via the
-	 * `ayecode-ui-default-settings` filter survive a save instead of being dropped.
+	 * Unknown keys get a generic text sanitizer so filter-added settings survive a save.
 	 *
 	 * @param mixed $settings Raw settings submitted from the settings page.
 	 * @return array
@@ -153,8 +151,7 @@ class Settings {
 	/**
 	 * Sanitize a setting we have no specific rule for.
 	 *
-	 * Arrays are walked so that settings added by other plugins through the
-	 * `ayecode-ui-default-settings` filter keep their shape instead of collapsing.
+	 * Arrays are walked so filter-added settings keep their shape.
 	 *
 	 * @param mixed $value Value to sanitize.
 	 * @return array|string

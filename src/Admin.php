@@ -16,8 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Admin class.
  *
- * Manages the admin interface and settings page. Hooks are registered by
- * Loader, not in this constructor.
+ * Manages the admin interface and settings page.
  */
 class Admin extends \AyeCode\SettingsFramework\Settings_Framework {
 

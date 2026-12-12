@@ -16,8 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Customizer class.
  *
- * Manages WordPress Customizer integration. Hooks are registered by Loader,
- * not in this constructor.
+ * Manages WordPress Customizer integration.
  */
 class Customizer {
 
@@ -117,9 +116,7 @@ class Customizer {
 	/**
 	 * Get the colors added to the palette by the user or a design kit.
 	 *
-	 * They have the solid and outline classes (see CSS_Generator::custom_color_css()),
-	 * so they are offered alongside the core colors and the outlines, and not with
-	 * the subtle or emphasis variants.
+	 * They get solid and outline classes (see CSS_Generator::custom_color_css()), not subtle or emphasis.
 	 *
 	 * @param array $types Color types requested.
 	 * @return array<string, string> Color labels keyed by option value.

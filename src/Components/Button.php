@@ -107,8 +107,7 @@ class Button {
 				$output .= "<span class='hover-content-original'>";
 			}
 			if ( ! empty( $args['content'] ) || ! empty( $args['icon'] ) ) {
-				// The icon and its text go through the one icon component. A button's gap is 2
-				// unless the caller sets one.
+				// The icon and text use the icon component; the gap defaults to 2.
 				$output .= IconText::get(
 					array(
 						'icon'            => Helper::esc_classes( $args['icon'] ),

@@ -21,9 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class CSS_Generator {
 
 	/**
-	 * Theme colors whose classes the stylesheet builds from the color variable at
-	 * runtime (assets/scss/_color-runtime.scss and the brand loops in the partials),
-	 * so only the variable and a readable text color need writing out.
+	 * Theme colors whose classes the stylesheet builds from the color variable at runtime.
 	 */
 	private const RUNTIME_COLORS = [ 'primary', 'success', 'danger', 'warning', 'info' ];
 
@@ -76,8 +74,7 @@ class CSS_Generator {
 				}
 			}
 
-			// Colors added by the user or a design kit are offered in the block color
-			// pickers, so they get the same classes as a theme color.
+			// User and design kit colors get the same classes as a theme color.
 			foreach ( SettingsOrchestrator::get_added_palette_colors() as $slug => $color ) {
 				$colors[ $slug ]        = self::sanitize_css_color( $color['color'] );
 				$custom_colors[ $slug ] = true;
@@ -247,8 +244,7 @@ class CSS_Generator {
 	/**
 	 * Check that a color pointing at a palette preset names one that exists.
 	 *
-	 * Links read --bs-link-color directly, so a stale reference, such as a preset
-	 * dropped from the palette, would make every link inherit the text color.
+	 * Links read --bs-link-color directly, so a stale preset would make every link inherit the text color.
 	 *
 	 * @param string $color Color value from Global Styles.
 	 * @return bool False only for a reference to a palette color that is not defined.
@@ -271,8 +267,7 @@ class CSS_Generator {
 	/**
 	 * Build the CSS to overwrite a Bootstrap color variable.
 	 *
-	 * The brand colors only need the variable, as the stylesheet mixes every shade
-	 * from it. Any other color still gets its classes written out here.
+	 * Brand colors need only the variable; other colors get their classes written out.
 	 *
 	 * @param string      $type         Color type (primary, secondary, etc.).
 	 * @param string      $color_code   Color code or CSS variable.
@@ -303,8 +298,7 @@ class CSS_Generator {
 		$prefix        = $compatibility ? $compatibility . ' ' : '';
 		$type          = sanitize_html_class( $type );
 
-		// Set on the root, where the stylesheet mixes the subtle and emphasis shades
-		// from it, and on every color mode scope, which repeats the compiled value.
+		// On the root and every color mode scope, where the stylesheet mixes the shade variants.
 		$output = ':root,[data-bs-theme] {--bs-' . esc_attr( $type ) . ': ' . $color_code . '; --bs-' . esc_attr( $type ) . '-rgb: ' . $rgb . '; }';
 
 		if ( in_array( $type, self::RUNTIME_COLORS, true ) ) {
@@ -359,8 +353,7 @@ class CSS_Generator {
 		';
 		$output .= '}';
 
-		// The compiled text color was picked for the default; keep the text readable on
-		// the new color.
+		// The compiled text color was picked for the default; keep text readable on the new color.
 		$output .= self::contrast_text_css( $type, $hex, $prefix );
 
 		$output .= $prefix . ' .btn-' . esc_attr( $type ) . ':hover{';
@@ -423,9 +416,7 @@ class CSS_Generator {
 	/**
 	 * Build the CSS for a color the user added to the palette.
 	 *
-	 * The same rules the stylesheet compiles for a brand color (see _color-runtime.scss,
-	 * partials/_colors.scss and the brand loop in components/_buttons.scss), written
-	 * against this color's variable, so its shades follow it live in the editor too.
+	 * Mirrors the stylesheet's brand color rules against this color's variable, so shades follow it live.
 	 *
 	 * @param string      $type          Color slug.
 	 * @param string      $color_code    Color value or CSS variable.
@@ -478,9 +469,7 @@ class CSS_Generator {
 	/**
 	 * Text color rules for a brand color that is not the compiled default.
 	 *
-	 * The stylesheet picks white or dark text for its own colors at compile time;
-	 * CSS cannot yet pick it for a color only known at runtime, so it is worked out
-	 * here from the saved value. The compiled defaults are left to the stylesheet.
+	 * CSS cannot pick white or dark text for a runtime color, so it is computed from the saved value.
 	 *
 	 * @param string $type   Color slug.
 	 * @param string $hex    Saved color value.
@@ -503,9 +492,7 @@ class CSS_Generator {
 	}
 
 	/**
-	 * Pick white or black text for a background color, the way Bootstrap's
-	 * color-contrast() does: white when it reaches WCAG AA (4.5:1), else black when
-	 * that does, else whichever contrasts more.
+	 * Pick white or black text like Bootstrap's color-contrast(): white if AA, else black, else best.
 	 *
 	 * @param string $hex Background color as a hex value.
 	 * @return string '#fff' or '#000'.
@@ -537,11 +524,7 @@ class CSS_Generator {
 	/**
 	 * Validate a value that will be written into a CSS declaration.
 	 *
-	 * Output escapers such as esc_attr() are not sufficient inside a <style>
-	 * element: they leave `;`, `{`, `}` and `(` untouched, so a crafted value can
-	 * still close the declaration and inject new rules. Colors are therefore
-	 * validated against the forms we actually support and rejected outright when
-	 * they do not match.
+	 * esc_attr() leaves `;`, `{`, `}` and `(` intact, so colors are validated against supported forms instead.
 	 *
 	 * @param string $color Color value from settings or theme.json.
 	 * @return string The color if it is valid, an empty string otherwise.

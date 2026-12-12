@@ -6,8 +6,7 @@
  *   {name @key:'value' @key:value @flag}
  *   {name:primary value @key:'value' @flag}
  *
- * Both parsers are held to wp-super-duper/tests/fixtures/dynamic-data-grammar.json
- * (run tests/js/dynamic-data-grammar.test.js), so change them together.
+ * Both parsers are tested against wp-super-duper/tests/fixtures/dynamic-data-grammar.json; change them together.
  */
 (function (root) {
     'use strict';

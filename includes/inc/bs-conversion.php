@@ -20,7 +20,6 @@ if ( ! function_exists( 'aui_bs_convert_sd_output' ) ) {
 			return $output;
 		}
 
-		// Always convert to BS5 in v2.0+
 		$convert = array(
 			'"ml-'                                    => '"ms-',
 			'"mr-'                                    => '"me-',
@@ -105,10 +104,8 @@ function aui_bs_has_sd_ancestor() {
 /**
  * Track which blocks are rendering, so nested Super Duper output is converted once.
  *
- * WordPress applies render_block_data right before a block renders, top level and
- * inner blocks alike, and render_block right after, so a push on one and a pop on
- * the other is a stack of the blocks currently rendering. A block saved by Super
- * Duper carries its shortcode in the sd_shortcode attribute.
+ * Push on render_block_data and pop on render_block gives the stack of blocks rendering.
+ * A Super Duper block carries its shortcode in the sd_shortcode attribute.
  */
 add_filter(
 	'render_block_data',

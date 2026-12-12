@@ -16,9 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * IconText class.
  *
- * The icon stays an inline element that sits on the text by its own vertical
- * alignment, and the gap is one margin class on the icon. There is no wrapper
- * unless the caller asks for a class on one.
+ * The icon is an inline element with one margin class for the gap, and no wrapper unless a class is given.
  */
 class IconText {
 

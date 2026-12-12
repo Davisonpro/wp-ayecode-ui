@@ -1,9 +1,7 @@
 /**
  * AyeCode UI carousel, built on Embla Carousel v9.
  *
- * This is the readable source. The file that loads is assets/js/aui-carousel.min.js,
- * which is the prebuilt Embla files followed by this file minified. See
- * docs/dev/CAROUSEL.md for how to rebuild it.
+ * Readable source for assets/js/aui-carousel.min.js; see docs/dev/CAROUSEL.md to rebuild.
  *
  * Markup is configured through a single JSON attribute on the root:
  * data-aui-carousel='{"loop":true,"autoplay":5000,"fade":false,"autoHeight":false}'
@@ -177,8 +175,7 @@
 			options.duration = 10;
 		}
 
-		// A slide that only touches the edge of the viewport is not in view, which keeps
-		// load_slides() to the slides actually showing plus one either side.
+		// A slide only touching the viewport edge is not in view; load_slides() adds one each side.
 		if ( ! ( 'inViewThreshold' in options ) ) {
 			options.inViewThreshold = 0.01;
 		}
@@ -241,8 +238,7 @@
 			slide.removeAttribute( 'data-aui-carousel-deferred' );
 		} );
 
-		// With peek the wide row sits inside a full width container so Embla measures the real view,
-		// and it is told where the slides are, see Carousel.php.
+		// With peek the wide row sits in a full width container so Embla measures the view.
 		var peek_row = viewport.firstElementChild && viewport.firstElementChild.hasAttribute( 'data-aui-carousel-peek' ) ? viewport.firstElementChild.firstElementChild : null;
 		if ( peek_row ) {
 			options.slides = peek_row.children;
@@ -252,9 +248,7 @@
 
 		var api = window.EmblaCarousel( viewport, options, plugins );
 
-		// A carousel inside a slide (an image slider in a listing card) takes its own swipes: the
-		// outer one drops a drag that starts in a nested viewport, else both would move. Returning
-		// false from the pointerdown listener cancels Embla's drag.
+		// A nested carousel takes its own swipes: the outer drops a drag from a nested viewport.
 		api.on( 'pointerdown', function ( instance, event ) {
 			var target = event && event.detail ? event.detail.target : null;
 			var inner = target && target.closest ? target.closest( '.aui-carousel-viewport' ) : null;
@@ -350,8 +344,7 @@
 
 		setup_a11y();
 
-		// Neither v9 autoplay nor auto scroll starts itself. Pause while hovered, and stop for good
-		// once the visitor drags, focuses or uses a control, as the WAI carousel pattern asks.
+		// Pause on hover, stop once the visitor interacts (WAI carousel pattern).
 		var user_stopped = false;
 
 		function motor() {
@@ -359,8 +352,7 @@
 		}
 
 		function play() {
-			// With every slide in view Embla has one snap and nothing to move to. The plugins skip
-			// their setup on one snap but still throw from play(), so it is not called.
+			// With one snap the plugins skip setup but play() still throws, so it is not called.
 			if ( motor() && ! user_stopped && api.snapList().length > 1 ) {
 				motor().play();
 			}
@@ -406,8 +398,7 @@
 
 		root.auiCarousel = api;
 
-		// Slides past the first view carry their image sources in data attributes (see
-		// Carousel::lazy_images()). They are set back as the slides come into view, one ahead.
+		// Later slides keep image sources in data attributes (see Carousel::lazy_images()).
 		function load_slides() {
 			var slides = api.slideNodes();
 			var count = slides.length;
@@ -538,18 +529,14 @@
 				} );
 			} );
 		} );
-		// The document node, not the body: the block editor builds its canvas iframe with
-		// document.open(), which keeps the Document but throws away the body this script saw.
+		// The document, not the body: the editor canvas iframe replaces the body via document.open().
 		observer.observe( document, { childList: true, subtree: true } );
 	}
 
 	window.aui_carousel_init = aui_carousel_init;
 
 	/* ---- Lightbox gallery ----------------------------------------------------------
-	 * Fills the modal that aui_lightbox_embed() (includes/inc/bs5-js.php) opened with every
-	 * .aui-lightbox-image and .aui-lightbox-iframe link of the closest .aui-gallery, on this
-	 * carousel, starting at the clicked link. The inline loader fetches this file on the
-	 * first click when no carousel on the page has loaded it already.
+	 * Fills the modal opened by aui_lightbox_embed() (bs5-js.php) from the closest .aui-gallery.
 	 */
 	var PLACEHOLDER = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 

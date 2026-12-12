@@ -16,13 +16,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Helper class.
  *
- * Provides static utility methods shared across all component classes.
- * Can be used statically (Helper::method()) or via the aui()->helpers() accessor.
+ * Static utility methods shared by the components, also reachable via aui()->helpers().
  */
 class Helper {
 
 	/**
-	 * Singleton instance — used when accessed via aui()->helpers().
+	 * Singleton instance, used via aui()->helpers().
 	 *
 	 * @var Helper|null
 	 */
@@ -41,7 +40,7 @@ class Helper {
 	}
 
 	/**
-	 * Private constructor — use instance() or call methods statically.
+	 * Private constructor; use instance() or call methods statically.
 	 */
 	private function __construct() {}
 
@@ -194,9 +193,7 @@ class Helper {
 	/**
 	 * Build a Font Awesome icon tag.
 	 *
-	 * Delegates to ayecode_get_icon() for JIT/SVG rendering on the frontend when the
-	 * Font Awesome settings package is present. Falls back to a plain <i> tag otherwise
-	 * (e.g. in wp-admin, where webfont CSS is loaded directly).
+	 * Uses ayecode_get_icon() when Font Awesome settings are present, else a plain <i> tag.
 	 *
 	 * @param string $class            Icon identifier / class string (e.g. 'fas fa-user').
 	 * @param bool   $space_after      Whether to add a right margin (me-2) class.
@@ -238,13 +235,7 @@ class Helper {
 	/**
 	 * Generate extra HTML attributes from an array or string.
 	 *
-	 * Array values are escaped here: keys via sanitize_html_class() and values
-	 * via esc_attr(). Pass an array wherever possible.
-	 *
-	 * A string is injected verbatim so that callers can emit attribute forms the
-	 * array syntax cannot express, such as standalone boolean attributes. Nothing
-	 * is escaped on that path, so a caller passing a string is responsible for
-	 * escaping it first. Never hand it unfiltered user input.
+	 * Arrays are escaped here; a string is injected verbatim, so the caller must escape it first.
 	 *
 	 * @param array|string $args Attribute key/value pairs, or a pre-escaped attribute string.
 	 * @return string
@@ -395,7 +386,7 @@ class Helper {
 	/**
 	 * Get a Bootstrap column class for a label or input.
 	 *
-	 * @param int|string $label_number Label column width (1–11).
+	 * @param int|string $label_number Label column width (1-11).
 	 * @param string     $type         'label' or 'input'.
 	 * @return string
 	 */

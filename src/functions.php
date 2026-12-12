@@ -2,9 +2,7 @@
 /**
  * Global helper functions for AyeCode UI.
  *
- * The aui() function is the primary public API consumed by other plugins.
- * It is defined here and required at package init time so it is always
- * available regardless of which copy of the package wins version negotiation.
+ * The aui() function is the public API, defined here so every package copy has it.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

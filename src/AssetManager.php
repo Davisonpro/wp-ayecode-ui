@@ -80,8 +80,6 @@ class AssetManager {
 	/**
 	 * Embla Carousel version bundled in assets/js/aui-carousel.min.js.
 	 *
-	 * Change this when the bundled file is rebuilt against a new Embla release.
-	 *
 	 * @var string
 	 */
 	public const EMBLA_VERSION = '9.0.0-rc04';
@@ -135,8 +133,7 @@ class AssetManager {
 	 * @return void
 	 */
 	public function register_assets(): void {
-		// Both stylesheets carry the vendor styles plus the theme skin, so they are
-		// versioned with this package rather than with the vendor library.
+		// Both stylesheets bundle the vendor styles and the theme skin, so they use the package version.
 		wp_register_style( 'choices', $this->url . 'assets/css/choices.css', [], $this->version );
 		wp_register_script( 'choices', $this->url . 'assets/js/choices.min.js', [], $this->choices_version, true );
 
@@ -146,10 +143,7 @@ class AssetManager {
 		wp_register_script( 'iconpicker-react', $this->url . 'assets/libs/universal-icon-picker/js/universal-icon-picker-react.js', [], $this->version, true );
 		wp_register_script( 'iconpicker', $this->url . 'assets/libs/universal-icon-picker/js/universal-icon-picker.js', [], $this->version, true );
 
-		// The picker configuration asks every icon library for its settings, which scans
-		// the custom icons folder. In wp-admin the editor needs it on the page; on the
-		// front end it is attached only when a form has enqueued the picker, right
-		// before the footer scripts print.
+		// Attached in wp-admin at once, on the front end only when the picker is enqueued (it scans icons).
 		if ( is_admin() ) {
 			$this->add_iconpicker_config();
 		} else {
@@ -161,7 +155,6 @@ class AssetManager {
 
 		$this->register_carousel();
 
-		// Kept registered for code that still enqueues it.
 		wp_register_script( 'aui-custom-file-input', $this->url . 'assets/js/bs-custom-file-input.min.js', [ 'jquery' ], $this->version, true );
 		wp_add_inline_script( 'aui-custom-file-input', $this->inline_script_file_browser() );
 
@@ -209,9 +202,7 @@ class AssetManager {
 	/**
 	 * Mark the page as needing the assets when Super Duper has printed output.
 	 *
-	 * A shortcode or widget never passes through render_block under an AyeCode block
-	 * name, so the block check alone misses them. The flag is picked up by the next
-	 * enqueue_if_detected() pass, in the head or the footer.
+	 * Covers shortcodes and widgets, which never pass through render_block under an AyeCode block name.
 	 *
 	 * @return void
 	 */
@@ -266,7 +257,7 @@ class AssetManager {
 			return trailingslashit( plugins_url( '', AYECODE_UI_PLUGIN_FILE ) );
 		}
 
-		$after_content    = substr( $plugin_dir, strpos( $plugin_dir, '/' . $content_basename . '/' ) + strlen( '/' . $content_basename . '/' ) );
+		$after_content = substr( $plugin_dir, strpos( $plugin_dir, '/' . $content_basename . '/' ) + strlen( '/' . $content_basename . '/' ) );
 
 		$url = trailingslashit( $content_url ) . $after_content;
 		$url = str_replace( '/wp-content/wp-content/', '/wp-content/', $url );
@@ -372,12 +363,7 @@ class AssetManager {
 		if ( $settings[ $js_setting ] === 'core-popper' ) {
 			is_admin() ? wp_enqueue_script( 'bootstrap-js-bundle', '', null, null, true ) : wp_enqueue_script( 'bootstrap-js-bundle' );
 
-			// Defer the bundle on the front end so it leaves the critical path. WordPress only
-			// honours the strategy when nothing is attached after the script, so the inline
-			// code goes before it; it is all DOMContentLoaded and load listeners, and deferred
-			// scripts run before DOMContentLoaded, so the order does not matter to it. Any
-			// third party that attaches after the bundle, or depends on it with a blocking
-			// script, makes WordPress fall back to a blocking tag on its own.
+			// Defer on the front end; the inline code goes before the bundle so WordPress honours the strategy.
 			if ( ! is_admin() ) {
 				wp_script_add_data( 'bootstrap-js-bundle', 'strategy', 'defer' );
 			}
@@ -572,9 +558,7 @@ class AssetManager {
 	/**
 	 * Everything the inline lightbox loader needs: the carousel script URL and the strings.
 	 *
-	 * The lightbox gallery lives in the carousel script and loads on demand on the first
-	 * click, so nothing is registered with WordPress. The loader skips the fetch when a
-	 * carousel on the page has already loaded the script.
+	 * Loads on demand on the first click from the carousel script, so nothing is registered.
 	 *
 	 * @return array
 	 */
@@ -593,8 +577,6 @@ class AssetManager {
 
 	/**
 	 * Screen reader strings for the carousel accessibility plugin.
-	 *
-	 * The %1$s style placeholders are filled in by the script with slide numbers.
 	 *
 	 * @return array
 	 */
@@ -623,8 +605,7 @@ class AssetManager {
 	/**
 	 * Attach the picker configuration to the picker scripts that will print.
 	 *
-	 * In wp-admin both scripts get it as they are registered. On the front end this
-	 * runs before the footer scripts print and only serves the handles enqueued.
+	 * Admin gets both scripts on registration; the front end only the enqueued handles.
 	 *
 	 * @return void
 	 */

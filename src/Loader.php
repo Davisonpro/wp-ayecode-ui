@@ -2,8 +2,7 @@
 /**
  * AyeCode UI Package Loader
  *
- * Sole entry point for the package. Only registers WordPress hooks;
- * contains no business logic.
+ * Sole entry point for the package; registers hooks only, no business logic.
  *
  * @package AyeCode\UI
  */
@@ -17,9 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Loader class.
  *
- * Instantiated once by the Package Loader script. Its constructor is the
- * only place where WordPress action and filter hooks are registered for
- * the entire package.
+ * Instantiated once by the package loader; the only place hooks are registered.
  */
 class Loader {
 
@@ -27,11 +24,10 @@ class Loader {
 	 * Register all package hooks.
 	 */
 	public function __construct() {
-		// Test page (/?preview-aui): its settings override must be in place before
-		// anything reads the settings, as they are cached on the first read.
+		// Test page (/?preview-aui) overrides settings before the first (cached) read.
 		add_filter( 'ayecode-ui-settings', [ Preview::instance(), 'filter_settings' ], 20 );
 
-		// Core initialization — reads settings, defines constants, adds body classes.
+		// Core init: settings, constants, body classes.
 		add_action( 'init', array( SettingsOrchestrator::instance(), 'init' ) );
 
 		// Front end performance switches for the BlockStrap setup; hooks before init.
@@ -57,13 +53,10 @@ class Loader {
 		add_action( 'wp_super_duper_rendered', array( AssetManager::instance(), 'detect_super_duper_output' ) );
 		add_action( 'wp_head', array( AssetManager::instance(), 'enqueue_if_detected' ), 7 );
 
-		// render_block only fires once the loop is rendering, which is after wp_head has
-		// been sent, so the head pass can never see a block. Ask again in the footer, where
-		// WordPress still prints a late-enqueued stylesheet.
+		// render_block fires after wp_head, so ask again in the footer, where a late stylesheet prints.
 		add_action( 'wp_footer', array( AssetManager::instance(), 'enqueue_if_detected' ), 7 );
 
-		// Hooks that depend on the active theme; BLOCKSTRAP_VERSION is defined by the
-		// theme's functions.php, which loads after plugins_loaded.
+		// Theme-dependent hooks; BLOCKSTRAP_VERSION is defined after plugins_loaded.
 		add_action( 'after_setup_theme', [ $this, 'register_theme_hooks' ], 20 );
 
 		// Admin notices and fix handler.
@@ -76,11 +69,8 @@ class Loader {
 	/**
 	 * Register the hooks that depend on the active theme.
 	 *
-	 * With the BlockStrap theme the colors come from the theme.json palette, so the
-	 * custom palette colors are offered in the block color pickers. Any other theme
-	 * gets the Customizer section instead. Hooking customize_register is also what
-	 * makes WordPress show the Customize menu for a block theme, so BlockStrap must
-	 * not get it.
+	 * BlockStrap gets palette colors in the block pickers; other themes get the Customizer section.
+	 * customize_register would add a Customize menu to a block theme, so BlockStrap skips it.
 	 *
 	 * @return void
 	 */
